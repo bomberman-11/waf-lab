@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Lab Seguridad - App Vulnerable</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h1>🔥 Lab de Seguridad Web</h1>
+  <p>Aplicación vulnerable para pruebas de WAF</p>
+
+  <!-- LOGIN -->
+  <div class="card">
+    <h2>Login (SQL Injection)</h2>
+    <form action="/login" method="get">
+      <input type="text" name="user" placeholder="Usuario" required>
+      <input type="password" name="pass" placeholder="Password" required>
+      <button type="submit">Ingresar</button>
+    </form>
+  </div>
+
+  <!-- BUSQUEDA -->
+  <div class="card">
+    <h2>Buscar (XSS)</h2>
+    <form action="/search" method="get">
+      <input type="text" name="q" placeholder="Buscar algo...">
+      <button type="submit">Buscar</button>
+    </form>
+  </div>
+
+  <!-- PING -->
+  <div class="card">
+    <h2>Ping (Command Injection)</h2>
+    <form action="/ping" method="get">
+      <input type="text" name="ip" placeholder="Ej: 8.8.8.8">
+      <button type="submit">Ejecutar</button>
+    </form>
+  </div>
+
+</div>
+
+</body>
+</html>

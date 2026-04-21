@@ -1,0 +1,13 @@
+{
+  "name": "waf-lab",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "body-parser": "^2.2.2",
+    "sqlite3": "^6.0.1"
+  }
+}

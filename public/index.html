@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>OWASP Attack Lab</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #22c55e;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+    }
+
+    button {
+      background: red;
+      color: white;
+      border: none;
+      padding: 10px;
+      margin: 5px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    pre {
+      background: black;
+      padding: 10px;
+      margin-top: 10px;
+      overflow: auto;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🧪 OWASP Attack Lab</h1>
+
+<!-- SQLi -->
+<div class="card">
+  <h2>💉 SQL Injection</h2>
+  <input id="sqliInput" placeholder="admin' OR 1=1--">
+  <button onclick="sqli()">Enviar</button>
+  <pre id="sqliRes"></pre>
+</div>
+
+<!-- LOGIN -->
+<div class="card">
+  <h2>🔐 Login Vulnerable</h2>
+  <input id="user" placeholder="Usuario">
+  <input id="pass" placeholder="Password" type="password">
+  <button onclick="login()">Login</button>
+  <pre id="loginRes"></pre>
+</div>
+
+<!-- XSS -->
+<div class="card">
+  <h2>🌐 XSS</h2>
+  <input id="xssInput" placeholder="<script>alert(1)</script>">
+  <button onclick="xss()">Enviar</button>
+  <iframe id="xssFrame" style="width:100%; height:100px;"></iframe>
+</div>
+
+<!-- CMD -->
+<div class="card">
+  <h2>💻 Command Injection</h2>
+  <input id="cmdInput" placeholder="ls">
+  <button onclick="cmd()">Ejecutar</button>
+  <pre id="cmdRes"></pre>
+</div>
+
+<!-- PATH -->
+<div class="card">
+  <h2>📂 Path Traversal</h2>
+  <input id="fileInput" placeholder="../../etc/passwd">
+  <button onclick="file()">Leer</button>
+  <pre id="fileRes"></pre>
+</div>
+
+<script>
+async function sqli() {
+  const input = document.getElementById("sqliInput").value;
+
+  const res = await fetch('/sqli', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({input})
+  });
+
+  const data = await res.json();
+  document.getElementById("sqliRes").innerText = JSON.stringify(data, null, 2);
+}
+
+async function login() {
+  const username = document.getElementById("user").value;
+  const password = document.getElementById("pass").value;
+
+  const res = await fetch('/login', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({username, password})
+  });
+
+  const data = await res.json();
+  document.getElementById("loginRes").innerText = JSON.stringify(data, null, 2);
+}
+
+function xss() {
+  const input = document.getElementById("xssInput").value;
+  document.getElementById("xssFrame").srcdoc = input;
+}
+
+async function cmd() {
+  const input = document.getElementById("cmdInput").value;
+
+  const res = await fetch('/cmd', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({input})
+  });
+
+  const data = await res.json();
+  document.getElementById("cmdRes").innerText = JSON.stringify(data, null, 2);
+}
+
+async function file() {
+  const name = document.getElementById("fileInput").value;
+
+  const res = await fetch('/file?name=' + name);
+  const data = await res.text();
+
+  document.getElementById("fileRes").innerText = data;
+}
+</script>
+
+</body>
+</html>
